@@ -1,0 +1,101 @@
+SELECT * FROM departments;
+SELECT * FROM student;
+SELECT * FROM subjects;
+SELECT * FROM student_subjects;
+SELECT * FROM marks;
+
+select stu_id, name, departments.dept_name from student
+inner join departments 
+on student.dept_id=departments.dept_id
+order by stu_id;
+
+select s.name, avg(marks) from marks m
+inner join student s
+on s.stu_id=m.stu_id
+group by s.stu_id;
+
+select s.name,avg(marks) from marks m
+inner join student s
+on s.stu_id=m.stu_id
+group by s.stu_id order by avg(marks) desc limit 1;
+
+select d.dept_name,avg(marks) from student s
+inner join departments d
+on s.dept_id=d.dept_id
+inner join marks m
+on m.stu_id=s.stu_id
+group by d.dept_id;
+
+select name,avg(marks) from student s
+inner join marks m
+on s.stu_id=m.stu_id
+group by s.stu_id
+having avg(marks)>(select avg(marks) from marks);
+
+select d.dept_name,name from student
+inner join departments
+on d.dept_id=s.dept_id 
+group by d.dept_id desc  limit 1;
+
+
+select max(marks) from marks m
+inner join student s 
+on s.stu_id=m.stu_id
+group by stu_id; 
+
+SELECT t.dept_id, t.name
+FROM
+(
+    SELECT s.stu_id,
+           s.name,
+           s.dept_id,
+           AVG(m.marks) AS avg_marks
+    FROM student s
+    JOIN marks m
+    ON s.stu_id = m.stu_id
+    GROUP BY s.stu_id, s.name, s.dept_id
+) t
+JOIN
+(
+    SELECT dept_id,
+           MAX(avg_marks) AS max_avg
+    FROM
+    (
+        SELECT s.stu_id,
+               s.name,
+               s.dept_id,
+               AVG(m.marks) AS avg_marks
+        FROM student s
+        JOIN marks m
+        ON s.stu_id = m.stu_id
+        GROUP BY s.stu_id, s.name, s.dept_id
+    ) x
+    GROUP BY dept_id
+) d
+ON t.dept_id = d.dept_id
+AND t.avg_marks = d.max_avg;
+
+
+select s.subject_name,avg(marks) from marks m
+inner join subjects s
+on s.subject_id=m.subject_id
+group by m.subject_id
+order by avg(marks) desc limit 1;
+
+select name from student s
+inner join marks m
+on s.stu_id=m.stu_id
+group by m.stu_id
+having max(marks)>90;
+
+select name from student s
+inner join marks m
+on s.stu_id=m.stu_id
+group by m.stu_id
+having min(marks)<40;
+
+select name from student s
+inner join marks m
+on s.stu_id=m.stu_id
+group by m.stu_id
+having min(marks)>=40;

@@ -1,0 +1,40 @@
+
+CREATE DATABASE student_management;
+
+USE student_management;
+
+CREATE TABLE departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+
+create table student(
+stu_id int primary key,
+name varchar(50),
+age int,
+gender varchar(6),
+dept_id int,
+foreign key (dept_id) references departments(dept_id)
+);
+
+create table subjects(
+subject_id int primary key,
+subject_name varchar(50)
+);
+
+create table student_subjects(
+stu_id int,
+subject_id int,
+primary key(stu_id,subject_id),
+foreign key (stu_id) references student(stu_id),
+foreign key (subject_id) references subjects(subject_id)
+);
+
+create table marks(
+stu_id int ,
+subject_id int,
+marks int,
+primary key(stu_id,subject_id),
+foreign key (stu_id) references student(stu_id),
+foreign key (subject_id) references subjects(subject_id)
+);

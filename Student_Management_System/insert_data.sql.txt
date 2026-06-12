@@ -1,0 +1,16 @@
+insert into departments values
+(1,'IT'),(2,'CSE'),(3,'ECE');
+
+insert into student values
+(1,'ram',20,'male',1),(2,'sam',22,'male',2),(3,'riya',24,'female',3)
+,(4,'sammy',17,'female',2),(5,'gayu',18,'female',1);
+
+insert into subjects values
+(101,'Java'),(102,'DBMS'),(103,'Operating Systems'),(104,'Computer Networks');
+            
+INSERT INTO marks VALUES
+(1,101,65),(1,102,73),(1,103,56),(1,104,87),
+(2,101,97),(2,102,92),(2,103,85),(2,104,78),
+(3,101,86),(3,102,94),(3,103,84),(3,104,77),
+(4,101,66),(4,102,88),(4,103,99),(4,104,69),
+(5,101,91),(5,102,89),(5,103,93),(5,104,95);
